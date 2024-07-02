@@ -1,0 +1,29 @@
+- 자바 버전별 스레드 기술 사용 변화
+    - `Java 1.0`
+        - 기본 스레드 (java.lang.Thread 클래스, java.lang.Runnable 인터페이스 지원)
+        - Thread synchronization: synchronized 키워드 및 wait(), notify(), notifyAll()과 같은 메서드로 기본적 동기화 메커니즘 제공함
+    - `Java 1.2`
+        - ThreadLocal: ThreadLocal 클래스가 도입되어 스레드별로 독립적인 변수를 쉽게 사용할 수 있게 됨(파라미터를 사용하지 않고 객체를 전파하기 위한 용도)
+        
+        - ![image](https://github.com/woowa-techcamp-2024/dev-log/assets/66772624/9b1baa2c-e527-4fc1-a057-2f275830e1ae)
+
+    - `Java 1.4`
+        - java.util.concurrent.atomic: 원자적 연산을 위한 클래스들 도입됨
+        - NIO(New Input/Output): 비동기 I/O를 지원하여 더 효율적인 스레드 관리를 가능하게 함
+    - `Java 1.5`
+        - java.util.concurrent 패키지: 동시성 유틸리티가 포함된 패키지 도입됨
+            - `Executor`, `ExecutorService`, `Callable`, `Future` 등
+            - ReentranLock 클래스 및  ReadWriteLock 인터페이스
+            - ThreadFactory 인터페이스
+    - `Java 8 (2014)`
+        - CompletableFuture: 비동기 프로그래밍을 더 쉽게 할 수 있도록 하는 기능이 추가되었습니다.
+        - Lambda Expressions: 람다 표현식이 도입되어 스레드 코드가 더 간결해졌습니다.
+        - Parallel Streams: 스트림 API가 병렬 처리를 지원하게 되어 스레드 관리가 더 쉬워졌습니다.
+    - `Java 9`
+        - Reactive Streams: `java.util.concurrent.Flow` API로 반응형 스트림을 지원
+    - `Java 11`
+        - HttpClient: 새로운 HttpClient API가 비동기 HTTP 호출을 지원하도록 개선됨
+    - `Java 18`
+        - Virtual Threads(Project Loom) 정식 도입
+    - `Java 20`
+        - Project Loom의 가상 스레드가 정식으로 포함되어 더 최적화되고 안정화
