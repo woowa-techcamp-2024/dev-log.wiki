@@ -14,6 +14,9 @@
   - mysql 설치 명령어 수행시 block nodes 부족 오류를 보고 어딘가 잘못되었다 생각했습니다.
   - 설치(설정) 방법에 관해 정리한 블로그를 따라 진행했습니다.
   - 터미널에서 mysql, java 설치 git 사용은 어렵지 않았습니다.
+- 블로그에서와 다르게 설치 중 문제가 발생해서 gpt의 도움을 받았습니다
+  - archinstall 시 waiting 출력후 아무 동작 없음
+  - 해결 명령어 "sudo systemctl mask reflector.service "  
 - spring 만 gradle로 빌드해 봤지 순수 java 프로그램을 해 본적이 없었습니다. 라이브러리와 함께 java 파일을 빌드할 수 있도록 build.gradle 작성법을 익혔습니다.
 - virtual box를 사용해 보는게 오랜만이라 host os 와 통신을 맺는 과정에서 살짝 해맸습니다.
 
