@@ -31,3 +31,12 @@ Arch 는 EFI 파티션을 사용하는데 EFI는 BIOS와 다르게 별도의 시
 - grub은 시스템 시작시 커널을 로드하는 소프트웨어입니다.
 
 <br>
+
+===
+Waiting for automatic mirror selection (reflector) to complete 에서 Stuck되는 이슈
+
+- 이유 : reflector.service는 인터넷 연결을 통해 가장 빠르고 신뢰할 수 있는 Arch Linux mirror 목록을 검색합니다. 이때 네트워크 연결이 불안정하거나 인터넷에 접속할 수 없는 경우, mirror에 설정된 서버중 일부가 응답하지 않거나 매우 느릴 수 있는데, 이로인해 무한 대기 상태에 빠질 수 있게됩니다.
+
+- 해결 : 설치를 하기 이전, systemctl 명령어를 이용하여 reflector.service를 masking 하면 해결됩니다.
+
+- 명령어 : `systemctl mask reflector.service`
