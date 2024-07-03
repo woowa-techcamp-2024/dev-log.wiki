@@ -1,9 +1,28 @@
 ## 요약
+### 설치 순서
+1. UEFI 설정
+2. 파티셔닝
+3. 마운트
+4. 설치
+5. 루트 디렉토리 변경
+부가) timezone 설정 / locale 등 설정
 
+### Pacman
+: Arch-linux의 패키지 매니저
+
+<<주의>>
+```console
+By default, the default repository is outdated in Arch Linux, so you will need to modify the default mirror list
+```
+pacman을 사용하려면 mirrorlist 수정이 필요하다.
+```console
+nano  /etc/pacman.d/mirrorlist
+```
 
 
 ## 느낀점
 ### 고동훤
+OS설치도중 오류지점을 찾지 못하면 과감하게 지우고 다시 시작하자.
 
 ## 강승훈
 
