@@ -1,5 +1,7 @@
 # 결과
 윤중진님의 집념으로 WAS 요청까지 성공!!!!!!
+<img width="1792" alt="image" src="https://github.com/woowa-techcamp-2024/dev-log/assets/73534426/7cb2c846-bb63-48ad-816e-a88572a761dd">
+
 
 # 사용 기술
 + 가상머신 - VirtualBox   
