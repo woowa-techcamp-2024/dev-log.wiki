@@ -40,3 +40,5 @@ Arch 는 EFI 파티션을 사용하는데 EFI는 BIOS와 다르게 별도의 시
 - 해결 : 설치를 하기 이전, systemctl 명령어를 이용하여 reflector.service를 masking 하면 해결됩니다.
 
 - 명령어 : `systemctl mask reflector.service`
+
+- 이슈 : 그러면 reflector.service가 마스킹 처리가되면, arch install 을 어디에서 다운받는가?
