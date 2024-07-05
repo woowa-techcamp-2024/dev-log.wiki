@@ -1,7 +1,14 @@
 # 목차
 - [✅ 웹 서버 1단계 - index.html 응답](#-웹-서버-1단계---indexhtml-응답)
   - [1.미션 진행](#1-미션-진행)
-- [✅ 웹 서버 2단계 - 다양한 컨텐츠 타입 지원](##2-✅-웹-서버-2단계---다양한-컨텐츠-타입-지원)
+  - [2. 자바 버전별 스레드 기술 사용 변화](#2-자바-버전별-스레드-기술-사용-변화)
+  - [3. 내가 생각하는 향후 지향점](#3-내가-생각하는-향후-지향점)
+  - [4. Executorservice의 ThreadPoolExecutor에 대해](#4-executorservice의-threadpoolexecutor에-대해)
+- [✅ 웹 서버 2단계 - 다양한 컨텐츠 타입 지원](#-웹-서버-2단계---다양한-컨텐츠-타입-지원)
+  - [기존 구조 분리](#기존-구조-분리)
+  - [Request HTTP Header나 Respose할 컨텐츠의 MIME타입을 찾지 못한다면?](#request-http-header나-respose할-컨텐츠의-mime타입을-찾지-못한다면)
+  - [HTTP Response](#http-response)
+  - [HTTP Request](#http-request)
 ## ✅ 웹 서버 1단계 - index.html 응답
 
 ### 1. 미션 진행
