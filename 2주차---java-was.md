@@ -9,6 +9,18 @@
   - [Request HTTP Header나 Respose할 컨텐츠의 MIME타입을 찾지 못한다면?](#request-http-header나-respose할-컨텐츠의-mime타입을-찾지-못한다면)
   - [HTTP Response](#http-response)
   - [HTTP Request](#http-request)
+  - [MIME Type](#mime-type)
+- [✅ 웹 서버 3단계 - GET으로 회원가입](#-웹-서버-3단계---get으로-회원가입)
+  - [1. Query Parameter 파싱하기](#1-query-parameter-파싱하기)
+  - [2. 요청한 리소스에 알맞은 핸들러 찾기](#2-요청한-리소스에-알맞은-핸들러-찾기)
+  - [3. HttpResponse가 정적 파일 요청을 직접 마무리 하도록 리팩토링하기](#3-httpresonse가-정적-파일-요청을-직접-마무리-하도록-리팩토링하기)
+  - [4. 리다이렉트](#4-리다이렉트)
+  - [2주차 웹 서버 만들기 완성된 흐름](#2주차-웹-서버-만들기-완성된-흐름)
+  - [고민하고 있는 부분들](#고민하고-있는-부분들)
+---
+
+<br><br>
+
 ## ✅ 웹 서버 1단계 - index.html 응답
 
 ### 1. 미션 진행
