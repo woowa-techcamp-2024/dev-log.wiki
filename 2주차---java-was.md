@@ -572,3 +572,4 @@ Request, Response를 안전하게 제공하는 영역은 WAS의 영역, 핸들�
 - 🤔  RequestMapping을 어떻게 유연하게 관리할 수 있을까?
 - 🤔 단순 Forwarding 로직인데 핸들러 클래스로 일일이 분리해야 할까?
 - 🤔 너무 구현에만 몰두한건 아닌가? 지금 배우는 것에 대해 어떻게 학습해야 할까..?- 자바 버전별 스레드 기술 사용 변화
+- 🤔 Server Socket Client Socket 어떻게 접속되는지!!
