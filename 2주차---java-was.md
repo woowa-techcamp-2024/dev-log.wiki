@@ -1,10 +1,8 @@
 ## ✅ 웹 서버 1단계 - index.html 응답
 
-<br><br>
-
 ### 1. 미션 진행
 
-```jsx
+```java
 public class Main {
 
     private static final Logger log = LoggerFactory.getLogger(Main.class);
@@ -42,7 +40,7 @@ public class Main {
 - 대충 위 코드가 안되는 이유는 밑도 끝도 없이 forEach로 불러와서 인가?
 - while문을 통해 isEmpty인지 검증하면서 진행하면 SocketException: Broknen Pipe가 발생하지 않음
     
-    ```jsx
+    ```java
     // 동작 코드
     public class Main {
     
@@ -365,11 +363,15 @@ public class Main {
 
 ![image](https://github.com/woowa-techcamp-2024/dev-log/assets/66772624/d790b919-58de-4a34-8e55-ae0d0fdfa55b)
 
+<br>
+
 ### Request HTTP Header나 Respose할 컨텐츠의 MIME타입을 찾지 못한다면?
 
 초기에는 예외를 반환하기로 결정했었으나, RFC 7230문서를 보면 HTTP Header를 커스텀하게 사용할 수 있다고 명시되어 있기에 일단 NONE이라는 특수 값을 반환하고 반환받은곳에서는 NONE 헤더인 경우 로깅을 하도록 대처 → 후에 개선이 필요해 보입니다.
 
 MIME타입의 경우에는 알 수 없는 파일 유형의 경우 [application/octet-stream](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types#:~:text=application/octet%2Dstream%20is%20the%20default%20value%20for%20all%20other%20cases.%20An%20unknown%20file%20type%20should%20use%20this%20type.%20Browsers%20are%20particularly%20careful%20when%20manipulating%20these%20files%20to%20protect%20users%20from%20software%20vulnerabilities%20and%20possible%20dangerous%20behavior.)을 사용하도록 MDN 문서에서 언급되고 있기에 예외를 던지지 않도록 리팩토링 했습니다~!
+
+<br>
 
 ### HTTP Response
 
@@ -378,11 +380,14 @@ MIME타입의 경우에는 알 수 없는 파일 유형의 경우 [application/o
 - Message Body
 
 <br>
+
 ### HTTP Request
 
 - Request Line
 - HTTP headers
 - HTTP Message Body
+
+<br>
 
 ### MIME Type
 
@@ -391,8 +396,9 @@ MIME타입의 경우에는 알 수 없는 파일 유형의 경우 [application/o
     
     알 수 없는 파일 유형은 위 유형을 사용합니다.
     
+<br><br>
 
-## 웹 서버 3단계 - GET으로 회원가입
+## ✅ 웹 서버 3단계 - GET으로 회원가입
 
 ### 1. Query Parameter 파싱하기
 
@@ -404,10 +410,11 @@ MIME타입의 경우에는 알 수 없는 파일 유형의 경우 [application/o
     
     `URL 쿼리스트링`과 `form data`의 쿼리스트링은 모두 동일한 형식이므로 `HttpRequest`가 공통으로 관리하도록 리팩토링 했습니다!
     
+<br>
 
 ### 2. 요청한 리소스에 알맞은 핸들러 찾기
 
-```jsx
+```java
 // 리팩토링 이전
 public class ConnectionHandler implements Runnable {
 
@@ -454,7 +461,7 @@ public class ConnectionHandler implements Runnable {
 }
 ```
 
-```jsx
+```java
 // 리팩토링 이후
 public class ConnectionHandler implements Runnable {
 
@@ -490,9 +497,11 @@ public class ConnectionHandler implements Runnable {
 
 `redirect`를 보내거나, 파일에 대한 포워딩 요청을 직접 보낼때 `response`가 `SocketOutputStream`에 대한 책임을 갖는것이 좀 더 직관적이라고 생각했기 때문에 찾아온 `requestHandler`가 로직을 처리하고, `HttpResonse`에게 직접 요청을 처리하도록 리팩토링을 시도했습니다.
 
+<br>
+
 ### 3. HttpResonse가 정적 파일 요청을 직접 마무리 하도록 리팩토링하기
 
-```jsx
+```java
 public void forward(final String requestPath) throws IOException {
     URL fileUrl = getClass().getClassLoader().getResource("static" + requestPath);
 
@@ -521,6 +530,8 @@ private void sendResponse(final byte[] responseBytes) throws IOException {
 
 Request, Response를 안전하게 제공하는 영역은 WAS의 영역, 핸들러에 대한 비즈니스 로직을 만들고, 적절한 파일을 찾아서 포워딩 하는 작업을 사용자의 영역으로 두고 구분하여 작업했습니다.
 
+<br>
+
 ### 4. 리다이렉트
 
 리다이렉트를 수행하는 주체는 브라우저입니다. 따라서 웹 서버에서는 리다이렉트를 위해 응답으로 3xx번을 보내고 `Response`의 `Location` 헤더에는 브라우저가 리다이렉트 할 `URL`을 넘겨주면, 브라우저는 status code를 보고 Location 헤더에 기록된 위치로 리다이렉트하게 됩니다.
@@ -530,6 +541,8 @@ Request, Response를 안전하게 제공하는 영역은 WAS의 영역, 핸들�
 ### 2주차 웹 서버 만들기 완성된 흐름
 
 ![image](https://github.com/woowa-techcamp-2024/dev-log/assets/66772624/573c17d3-cb25-40a8-b051-9ed9177eead5)
+
+<br>
 
 ### 고민하고 있는 부분들
 
