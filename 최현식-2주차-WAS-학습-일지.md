@@ -63,4 +63,19 @@
 - 이번 미션을 진행하면서 변화와 책임을 생각한 구조를 가지기 위해 노력을 했습니다. 그러다보니 클래스가 적절히 나눠졌는데, 현실에 존재하지 않는 프로토콜이라는 것을 처리하는 클래스들이다 보니 명확한 이름을 짓는 것이 쉽지 않았습니다. 기존 구현된 Tomcat 등을 보며 네이밍을 고민해봐야겠습니다.
 - 객체를 나누다보니 책임이 분리되어 좋았지만, 코드들이 파편되어 한번에 확인하기 힘들다는 문제가 생겼습니다. 코드에 양이 많지 않을 때는 이러한 분리가 오히려 독이 되는 것이 아닌가 생각이 들었습니다. 따라서 이러한 분리에 대해 고민해보며 기준을 만들어야겠다는 생각이 들었습니다.
 
+<br/>
 
+참고자료
+https://d2.naver.com/helloworld/1203723
+https://www.baeldung.com/java-threading-models
+
+Java의 미래, Virtual Thread [https://techblog.woowahan.com/15398/](https://techblog.woowahan.com/15398/)
+
+[운영체제(OS)] 스레드 (Thread), 멀티스레드(Multithreaded Programming)란? [https://junhkang.tistory.com/28](https://junhkang.tistory.com/28)
+
+Multithreading Models [https://docs.oracle.com/cd/E19455-01/806-3461/6jck06gqk/index.html](https://docs.oracle.com/cd/E19455-01/806-3461/6jck06gqk/index.html)
+정적 파일 읽기 관련 
+https://stackoverflow.com/questions/20389255/reading-a-resource-file-from-within-jar
+
+classloader getresource vs getresourceasstream
+https://forums.codeguru.com/showthread.php?458809-getResourceAsStream-vs-getResource
