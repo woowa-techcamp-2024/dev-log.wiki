@@ -13,12 +13,14 @@
 - JVM에 의해서 관리되는 Thread를 흉내내는 방식으로, 아직 쓰레드를 실제로 사용하기 힘들었던 시대에 등장
 - OS레벨에서는 하나의 Thread이기 때문에 자원 동기화와 사용이 수월하고 실행시간이 짧음
 - 여러 코어를 사용할 수 없음
+
 **Native Thread Model**
 - One-To-One Model
 - 하나의 Java(User Level) Thread가 하나의 Kernel-Level Thread와 매핑됨
 - 여러 코어를 활용할 수 있음
 - 동시에 여러 쓰레드가 실행되기 때문에 자원 동기화 작업이 필요
 - One-To-One으로 매핑되기 때문에 자바에서 쓰레드를 생성할 수록 Context Switching 비용이 함께 증가함
+
 **Virtual Thread Model**
 - Many-To-Many Model
 - 하나의 Java(User Level) Thread가 하나의 Kernel-Level Thread와 매핑됨
