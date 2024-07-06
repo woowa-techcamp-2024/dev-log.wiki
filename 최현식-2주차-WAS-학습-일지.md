@@ -65,8 +65,11 @@
 
 <br/>
 
-참고자료
+
+### 참고자료
+
 https://d2.naver.com/helloworld/1203723
+
 https://www.baeldung.com/java-threading-models
 
 Java의 미래, Virtual Thread [https://techblog.woowahan.com/15398/](https://techblog.woowahan.com/15398/)
@@ -74,8 +77,11 @@ Java의 미래, Virtual Thread [https://techblog.woowahan.com/15398/](https://te
 [운영체제(OS)] 스레드 (Thread), 멀티스레드(Multithreaded Programming)란? [https://junhkang.tistory.com/28](https://junhkang.tistory.com/28)
 
 Multithreading Models [https://docs.oracle.com/cd/E19455-01/806-3461/6jck06gqk/index.html](https://docs.oracle.com/cd/E19455-01/806-3461/6jck06gqk/index.html)
+
 정적 파일 읽기 관련 
+
 https://stackoverflow.com/questions/20389255/reading-a-resource-file-from-within-jar
 
 classloader getresource vs getresourceasstream
+
 https://forums.codeguru.com/showthread.php?458809-getResourceAsStream-vs-getResource
