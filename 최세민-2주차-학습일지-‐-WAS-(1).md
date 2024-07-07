@@ -34,7 +34,7 @@ WAS 미션 수행 중 정적 리소스인 `favicon.ico` 파일을 읽어 클라�
 클라이언트의 요청을 처리하기 위해 `while(bufferdReader.readLine() == null)` 조건으로 반복문을 수행했습니다.
 하지만 해당 코드에서 클라이언트가 요청을 취소할 때 까지 무한 대기한다는 문제점을 찾았습니다.
 BufferedReader의 readLine()은 blocking 방식으로 개행 문자가 포함된 문자열이 들어올 때 까지 대기합니다.
-`bufferdReader.readLine() == null` 조건에서는 input으로 EOF를 요청해야만 반복이 종료되는데, HttpRequest에서는
+`bufferdReader.readLine() == null` 조건에서는 input으로 EOF를 요청해야만 반복이 종료되는데, HttpRequest에서는 명시적으로 EOF를 전송하지 않습니다.
 
 **문제상황2 - BufferedReader.ready() 메소드가 요청을 읽지 않고 false 반환**
 
@@ -46,7 +46,8 @@ BufferedReader의 readLine()은 blocking 방식으로 개행 문자가 포함된
 만약 클라이언트와 TCP 연결을 맺고, 클라이언트가 요청을 전송하기 전에 `ready()` 메소드를 호출하면 false를 즉시 반환해 요청을 읽지 못한다는 것을 알 수 있었습니다.
 
 **문제 해결**
-
+HttpRequest는 헤더와 바디 사이에 CRLF 문자를 가지고 있으며 엔티티헤더에 `Content-Length` 라는 정보를 가지고 있습니다.
+이를 이용해서 `br.readLine().isEmpty()` 일때 까지 반복문을 돌고, 헤더를 모두 읽은 뒤에 `Content-Length`를 활용해서 body를 읽으면 요청을 읽고 처리할 수 있게됩니다.
 
 
 ## 자바의 concurrent 패키지
