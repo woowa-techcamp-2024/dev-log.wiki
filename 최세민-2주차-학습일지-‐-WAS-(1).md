@@ -94,7 +94,7 @@ ExecutorService는 작업이 없어도 새로운 Task 등록을 대기하기 때
 
 
 ### Executors
-ThreadPoolExecutor를 생성할 수 있는 
+ThreadPoolExecutor를 생성할 수 있는 팩토리 메소드들을 제공합니다.
 
 
 ### ConcurrentHashMap
