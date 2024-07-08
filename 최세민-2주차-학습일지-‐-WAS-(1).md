@@ -49,12 +49,53 @@ BufferedReader의 readLine()은 blocking 방식으로 개행 문자가 포함된
 HttpRequest는 헤더와 바디 사이에 CRLF 문자를 가지고 있으며 엔티티헤더에 `Content-Length` 라는 정보를 가지고 있습니다.
 이를 이용해서 `br.readLine().isEmpty()` 일때 까지 반복문을 돌고, 헤더를 모두 읽은 뒤에 `Content-Length`를 활용해서 body를 읽으면 요청을 읽고 처리할 수 있게됩니다.
 
+## Thread
 
-## 자바의 concurrent 패키지
-자바의 concurrent 패키지는 다중 스레드를 제어할 수 있는 high-level의 클래스와 인터페이스를 제공합니다.
-### Execturos, ExecutorService, ThreadPoolExecutor
+자바에서 스레드를 생성할 수 있는 Runnable을 구현한 클래스 입니다. `run()` 메소드를 가지고 있지만 `run()` 메소드를 사용하면 스레드 동작을 하는 것이 아닌 메인스레드에서 메소드를 호출 할 뿐입니다. 새로운 스레드를 만들어서 Task를 수행하고자 한다면 `start()` 메소드를 호출해야 합니다.
+ 
+#### `start()` 의 동작
+  1. 스레드가 실행 가능 상태인지 확인
+  2. 스레드를 JVM의 스레드 그룹에 추가
+  3. native 메소드로 스레드 생성 및 Task 수행
 
-### execute() vs submit()
+#### Thread 클래스의 문제점
+  - 실행 결과를 반환받을 수 없음
+  - 매번 새로운 스레드를 생성하고 삭제하는 오버헤드가 발생
+
+## concurrent 패키지
+
+### Callable
+함수형 인터페이스로, 작업 결과를 반환합니다. 파라미터가 없고 반환 값이 있다는 점에서 Supplier와 비슷하지만, `call()` 메소드는 Exception을 던질 수 있습니다.
+### Executor, ExecutorService, Executors
+Executor와 ExecutorService는 스레드 풀을 만들어 놓고 고수준에서 멀티 스레드 작업을 수행할 수 있도록 제공하는 인터페이스 입니다.
+
+### Future
+ExecutorService에서 수행하는 Task들은 메인스레드가 아니기때문에 작업결과를 얻기 전에 메인스레드의 작업이 끝나면 프로그램이 종료될 수 있습니다.
+Future는 Task의 작업결과를 Blocking하여 반환받을 수 있는 get() 메소드를 제공합니다.
+
+### Executor
+작업을 등록하는 책임을 가지는 Functional 인터페이스 입니다. Runnable 인자를 받아 작업을 등록합니다.
+
+### ExecutorService
+Executor를 상속하며 등록된 작업을 수행하는 책임까지 가지고 있습니다.
+
+ExecutorService는 등록된 테스크를 스레드풀 내에서 수행하며 스래드 풀이 부족할 경우 Blocking Queue에서 대기하다가 FIFO로 작업을 수행합니다.
+
+ExecutorService는 작업이 없어도 새로운 Task 등록을 대기하기 때문에 명시적으로 `shutdown()`해주지 않으면 프로그램이 끝나지 않고 계속 대기합니다.
+
+- `execute`: Runnable을 인자로받아 작업을 등록하고 수행합니다.
+- `submit`: Runnable 혹은 Callable을 인자로 받아 작업을 등록하고 수행하며 Future을 반환합니다. 만약 Runnable을 인자로 받았다면, Future<?> 를 반환하며 `get()` 호출시 항상 null을 반환합니다.
+- `invokeAll`: blocking 방식으로 작동하며 등록된 모든 Task가 수행되는 것을 기다리고, 결과 값을 List<Future> 로 반환받습니다.
+- `invokeAny`: blocking 방식으로 작동하며 등록된 Task 중 가장 빠르게 수행되는 Task의 결과값을 반환받습니다. 
+
+- `shutdown`: 새로운 작업 제출을 중단하며, 등록된 Task를 모두 수행한 뒤 종료합니다.
+- `shutdownNow`: 실행중인 모든 작업을 즉시 중단 시도하고, 대기 큐에 있던 작업 목록을 반환합니다.
+- `isShutdown`: Executor가 종료되었는지 확인합니다.
+
+
+### Executors
+ThreadPoolExecutor를 생성할 수 있는 
+
 
 ### ConcurrentHashMap
 멀티 스레드 환경에서 사용할 수 있도록 구현된 Map입니다.
