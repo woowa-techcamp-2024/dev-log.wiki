@@ -167,5 +167,5 @@ JVM은 이 URL을 해석하여 InputStream으로 읽고 JAR 파일 내에서 파
 <br> 
 
 ### 참고 자료
-https://mangkyu.tistory.com/258
-https://mangkyu.tistory.com/259
+- https://mangkyu.tistory.com/258
+- https://mangkyu.tistory.com/259
