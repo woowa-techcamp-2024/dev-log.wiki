@@ -90,8 +90,44 @@ ExecutorService는 작업이 없어도 새로운 Task 등록을 대기하기 때
 
 - `shutdown`: 새로운 작업 제출을 중단하며, 등록된 Task를 모두 수행한 뒤 종료합니다.
 - `shutdownNow`: 실행중인 모든 작업을 즉시 중단 시도하고, 대기 큐에 있던 작업 목록을 반환합니다.
-- `isShutdown`: Executor가 종료되었는지 확인합니다.
+- `isShutdown`: ExecutorService가 shutdown 되었는지 확인합니다.
+- `isTerminated`: shuwdown 실행 후 모든 작업이 종료되었는지 여부를 반환합니다.
 
+> `isShutdown`, `isTerminated` 의 차이
+```java
+ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+Callable<Integer> callable = new Callable() {
+
+    @Override
+    public Integer call() throws Exception {
+        while (true) {
+            System.out.println("hi");
+        }
+    }
+};
+
+
+executorService.submit(callable);
+
+executorService.shutdownNow();
+System.out.println(executorService.isShutdown());
+System.out.println(executorService.isTerminated());
+```
+위 코드에서 `callable` 은 스레드가 인터럽트 되었을 때 어떤 조치를 하지 않으므로 `shutdownNow` 를 호출해도 태스크가 계속 수행되게 됩니다.
+따라서 `isShutdown`은 true를 반환하지만 `isTerminated`는 false를 반환하게 됩니다.
+만약 인터럽트에 대한 조치가 필요하다면 다음과 같이 조치를 해주어야 합니다.
+```java
+@Override
+public Integer call() throws Exception {
+    while (true) {
+        if (Thread.currentThread().isInterrupted()) {
+            System.out.println("Interrupted");
+            break;
+        System.out.println("hi");
+    }
+}
+```
 
 ### Executors
 ThreadPoolExecutor를 생성할 수 있는 팩토리 메소드들을 제공합니다.
@@ -120,3 +156,6 @@ JVM은 이 URL을 해석하여 InputStream으로 읽고 JAR 파일 내에서 파
 
 따라서 배포 환경에서도 리소스파일을 읽기 위해서는 File 클래스가 아닌 InputStream을 이용해서 파일을 읽어야한다는 것을 알 수 있었습니다.
 
+### 참고 자료
+https://mangkyu.tistory.com/258
+https://mangkyu.tistory.com/259
