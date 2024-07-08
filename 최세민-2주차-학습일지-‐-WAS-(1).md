@@ -33,6 +33,7 @@ WAS 미션 수행 중 정적 리소스인 `favicon.ico` 파일을 읽어 클라�
 
 ## ClientSocket 으로부터 받는 InputStream(Http Request) 처리하기
 **문제상황1 - `while(bufferdReader.readLine() == null)` 조건 무한대기**
+
 클라이언트의 요청을 처리하기 위해 `while(bufferdReader.readLine() == null)` 조건으로 반복문을 수행했습니다.
 하지만 해당 코드에서 클라이언트가 요청을 취소할 때 까지 무한 대기한다는 문제점을 찾았습니다.
 BufferedReader의 readLine()은 blocking 방식으로 개행 문자가 포함된 문자열이 들어올 때 까지 대기합니다.
