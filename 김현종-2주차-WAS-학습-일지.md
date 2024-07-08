@@ -95,7 +95,7 @@ ServerSocket의 동작 원리
 - SocketTimeoutException: accept() 메서드에 타임아웃이 설정되었고, 지정된 시간 내에 연결이 수락되지 않았을 때 발생합니다.
 4. 보안
 - setReuseAddress(boolean on): 소켓의 SO_REUSEADDR 옵션을 설정합니다. 이는 이전에 사용되던 포트를 즉시 재사용할 수 있게 해줍니다.
-### 5. 성능
+5. 성능
 - setReceiveBufferSize(int size): 수신 버퍼의 크기를 설정합니다.
 
 궁금증
