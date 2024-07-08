@@ -25,9 +25,11 @@ WAS 미션 수행 중 정적 리소스인 `favicon.ico` 파일을 읽어 클라�
 아래 사진을 보다시피 유니코드 인코딩은 바이트 데이터에 매핑되는 모든 문자열이 존재하지 않습니다. 
 <img width="630" alt="image" src="https://github.com/woowa-techcamp-2024/dev-log/assets/89959944/ef21135f-c49e-456d-8208-1c6946205536">
 
-출처 - https://en.wikipedia.org/wiki/UTF-8
+이미지 출처 - https://en.wikipedia.org/wiki/UTF-8
 
 즉, 바이트 데이터를 문자열로 인코딩할 때 매칭되는 문자가 없다면 `바이트 -> 문자열 -> 바이트` 변환 과정을 거칠 때 데이터가 보존되지 않을 수 있다는 것을 배웠습니다.
+
+<br> 
 
 ## ClientSocket 으로부터 받는 InputStream(Http Request) 처리하기
 **문제상황1 - `while(bufferdReader.readLine() == null)` 조건 무한대기**
@@ -49,6 +51,8 @@ BufferedReader의 readLine()은 blocking 방식으로 개행 문자가 포함된
 HttpRequest는 헤더와 바디 사이에 CRLF 문자를 가지고 있으며 엔티티헤더에 `Content-Length` 라는 정보를 가지고 있습니다.
 이를 이용해서 `br.readLine().isEmpty()` 일때 까지 반복문을 돌고, 헤더를 모두 읽은 뒤에 `Content-Length`를 활용해서 body를 읽으면 요청을 읽고 처리할 수 있게됩니다.
 
+<br> 
+
 ## Thread
 
 자바에서 스레드를 생성할 수 있는 Runnable을 구현한 클래스 입니다. `run()` 메소드를 가지고 있지만 `run()` 메소드를 사용하면 스레드 동작을 하는 것이 아닌 메인스레드에서 메소드를 호출 할 뿐입니다. 새로운 스레드를 만들어서 Task를 수행하고자 한다면 `start()` 메소드를 호출해야 합니다.
@@ -61,6 +65,8 @@ HttpRequest는 헤더와 바디 사이에 CRLF 문자를 가지고 있으며 엔
 #### Thread 클래스의 문제점
   - 실행 결과를 반환받을 수 없음
   - 매번 새로운 스레드를 생성하고 삭제하는 오버헤드가 발생
+
+<br> 
 
 ## concurrent 패키지
 
@@ -139,6 +145,8 @@ ThreadPoolExecutor를 생성할 수 있는 팩토리 메소드들을 제공합�
 반면에 ConcurrentHashMap은 데이터를 Put할 때, 그 중에서도 접근하는 일부 버킷에만 동기화를 사용해 비교적 성능이 좋습니다.
 WAS 1주차에서 동시성을 고려해 HashMap에 syncronized 키워드를 사용했는데, 자바가 제공하는 API를 더 많이 공부해야겠다고 생각했습니다.
 
+<br> 
+
 ## ClassLoader와 Jar
 Jar파일로 빌드하고 나면 `getResource()`를 통해 읽어온 new File("파일경로") 로 파일을 읽지 못하는 문제를 겪었습니다.
 
@@ -155,6 +163,8 @@ JAR는 압축 파일이므로 파일 내부의 리소스 파일에 직접 접근
 JVM은 이 URL을 해석하여 InputStream으로 읽고 JAR 파일 내에서 파일 데이터에 직접 접근할 수 있습니다.
 
 따라서 배포 환경에서도 리소스파일을 읽기 위해서는 File 클래스가 아닌 InputStream을 이용해서 파일을 읽어야한다는 것을 알 수 있었습니다.
+
+<br> 
 
 ### 참고 자료
 https://mangkyu.tistory.com/258
