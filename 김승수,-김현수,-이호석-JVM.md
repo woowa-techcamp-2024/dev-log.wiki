@@ -38,3 +38,4 @@ https://medium.com/java-for-beginners/understanding-java-virtual-machine-jvm-arc
     - `인터프리팅`을 기반으로 진행하는데, `JIT 컴파일러가 네이티브 코드로 컴파일`해주어(재사용할 수 있게) 최적화를 해줍니다.
     - `Garbage Collector`가 Heap 영역에서 참조가 사라진 객체들을 메모리를 회수해준다.
 - `Native Method Interface(JNI)`: 자바 애플리케이션이 네이티브 코드를 호출할 수 있도록 하는 인터페이스이다. (네이티브 코드는 C, C++로 작성되어 있는 라이브러리 형태)
+  - 파일을 읽거나, 소켓을 만들거나, 스레드를 만들때(네이티브 스레드를 사용하고 있으므로) 사용된다.
