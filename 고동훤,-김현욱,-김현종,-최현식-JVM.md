@@ -1,11 +1,3 @@
-[https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8]
-
-## 목차
-- ClassLoader
-- Execution
-- Runtime Data Area
-- Native Method Interface
-
 ## ClassLoader
 ### 1. Loading
 - Bootstrap Class Loader : rt.jar 로딩
@@ -67,3 +59,6 @@ major gc : old generation 담당 gc
 
 *stw(stop the world)*
 : 에덴동산이 꽉 차니 세상이 멈추더라.
+
+
+[출처](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8)
