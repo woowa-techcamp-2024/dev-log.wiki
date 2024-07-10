@@ -317,16 +317,6 @@ Hello, World!
 
 ![image](https://github.com/woowa-techcamp-2024/dev-log/assets/59289648/8d7aaac4-987b-47a2-b0a4-d70458689de3)
 
-- **Class Loader**: Loads class files into the JVM.클래스 로더: 클래스 파일을 JVM에 로드합니다.
-- **Method Area**: Stores class structures like the runtime constant pool, field, and method data.메소드 영역: 런타임 상수 풀, 필드 및 메소드 데이터와 같은 클래스 구조를 저장합니다.
-- **Heap**: Memory area for all class instances and arrays.힙: 모든 클래스 인스턴스 및 배열을 위한 메모리 영역입니다.
-- **Java Stacks**: Each thread has its own stack to store frames, local variables, and partial results.Java 스택: 각 스레드에는 프레임, 지역 변수 및 부분 결과를 저장하는 자체 스택이 있습니다.
-- **PC Register**: Holds the address of the currently executing JVM instruction for each thread.PC 레지스터: 각 스레드에 대해 현재 실행 중인 JVM 명령어의 주소를 보유합니다.
-- **Native Method Stacks**: For native method execution.네이티브 메서드 스택: 네이티브 메서드 실행용입니다.
-- **Execution Engine**: Executes bytecode and consists of the Interpreter and JIT Compiler.실행 엔진: 바이트코드를 실행하며 인터프리터와 JIT 컴파일러로 구성됩니다.
-- **Garbage Collector**: Manages memory allocation and deallocation.Garbage Collector: 메모리 할당 및 할당 해제를 관리합니다.
-- **Java Native Interface (JNI)**: Allows Java code to interact with native applications and libraries.JNI(Java Native Interface): Java 코드가 기본 애플리케이션 및 라이브러리와 상호 작용할 수 있도록 합니다.
-- **Native Method Libraries**: Platform-specific libraries used by the JVM for native method interfaces.네이티브 메소드 라이브러리: 네이티브 메소드 인터페이스를 위해 JVM에서 사용하는 플랫폼별 라이브러리입니다.
 - **클래스 로더 (Class Loader)**: 자바 클래스 파일을 JVM으로 로드하는 역할을 합니다. 클래스 파일을 읽고 그 유효성을 검사한 후 실행할 준비를 합니다.
 - **런타임 데이터 영역 (Runtime Data Areas)**: 자바 프로그램을 실행하기 위해 JVM이 할당하는 메모리 영역입니다. 주요 데이터 영역에는 다음이 포함됩니다:
     - **메소드 영역 (Method Area)**: 클래스 구조, 런타임 상수 풀, 필드 및 메소드 데이터를 저장합니다.
@@ -334,12 +324,7 @@ Hello, World!
     - **자바 스택 (Java Stacks)**: 각 스레드마다 존재하며, 프레임을 저장합니다. 프레임은 지역 변수와 부분 결과를 포함하며 메소드 호출 및 반환을 담당합니다.
     - **PC 레지스터 (PC Register)**: 각 스레드마다 존재하며 현재 실행 중인 JVM 명령의 주소를 저장합니다.
     - **네이티브 메소드 스택 (Native Method Stacks)**: 네이티브 메소드 실행에 사용됩니다.인지된 그리드(네이티브 메서드 스택): 사용된 것으로 간주되었습니다.
-- **실행 엔진 (Execution Engine)**: 바이트코드를 실행하는 핵심 구성 요소입니다. 다음을 포함합니다:실행 엔진(Execution Engine): 바이트코드를 실행하는 핵심 구성 요소입니다. 다음을 포함합니다:
-    - **인터프리터 (Interpreter)**: 바이트코드를 직접 실행합니다. 해석은 느릴 수 있지만, Just-In-Time (JIT) 컴파일을 통해 성능을 향상시킬 수 있습니다.인터프리터(Interpreter): 바이트카드를 직접 실행합니다. 해석은 느릴 수 있지만 JIT(Just-In-Time)를 통해 기능을 입체적으로 할 수 있습니다.
-    - **JIT 컴파일러 (JIT Compiler)**: 바이트코드를 네이티브 기계 코드로 변환하여 성능을 향상시킵니다. 실행 중인 코드의 프로파일에 따라 동적으로 최적화합니다.
-    - **가비지 컬렉터 (Garbage Collector)**: 메모리 할당 및 해제를 관리합니다. 더 이상 사용되지 않는 객체를 자동으로 제거하여 메모리 자원을 확보합니다.
-- **자바 네이티브 인터페이스 (JNI, Java Native Interface)**: JVM에서 실행되는 자바 코드가 다른 언어로 작성된 네이티브 애플리케이션 및 라이브러리를 호출할 수 있게 하는 프레임워크입니다.
-- **네이티브 메소드 라이브러리 (Native Method Libraries)**: 네이티브 메소드 인터페이스를 위해 JVM이 사용하는 플랫폼별 라이브러리입니다.
+
 - **클래스 로더 (Class Loader)**: 자바 클래스 파일 로드.
     - Bootstrap ClassLoader
     jre의 lib폴더에 있는 [[rt.jar](https://sas-study.tistory.com/rt.jar)](https://sas-study.tistory.com/rt.jar) 파일을 뒤져 기본 자바 API 라이브러리를 로드합니다. 가장 최우선으로 로드됩니다.
@@ -349,7 +334,8 @@ Hello, World!
     Extension ClassLoader의 child이며 시스템 클래스로더(System ClassLoader)라고도 불립니다. 어플리케이션 레벨에 있는 클래스들을 로드합니다. 즉, 사용자가 직접 정의한 클래스파일들을 로드합니다. Classpath 환경변수에 있는 클래스 파일이나 -classpath 또는 -cp 명령어 옵션이 있는 파일들을 로드합니다.
 - **런타임 데이터 영역 (Run-Time Data Areas)**: 프로그램 실행 중에 사용되는 다양한 런타임 데이터 영역
     
-    **The `pc` Register**
+    - **The `pc` Register**
+        - 각 스레드마다 존재하며 현재 실행 중인 JVM 명령의 주소를 저장
     
     - **Java Virtual Machine Stacks**
         - 프레임을 저장합니다
