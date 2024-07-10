@@ -2,37 +2,6 @@
 
 ![Untitled](https://github.com/woowa-techcamp-2024/dev-log/assets/48748265/afbc240b-d978-4847-b643-068a8188226f)
 
-### 1. JVM의 기본 개념
-
-- **JVM이란 무엇인가:** JVM의 정의와 역할, 자바 애플리케이션을 실행하는 과정.
-- **JVM 아키텍처:** 클래스 로더 시스템, 메모리 영역(메소드 영역, 힙, 스택, PC 레지스터, 네이티브 메소드 스택)의 구조와 역할.
-- **JVM의 실행 과정:** 자바 소스 코드가 어떻게 바이트코드로 변환되고, JVM에서 어떻게 실행되는지.
-
-### 2. JVM 메모리 구조
-
-- **메모리 관리:** JVM 메모리 영역의 구분과 역할, 메모리 할당 및 해제 과정.
-- **가비지 컬렉션(Garbage Collection):** 가비지 컬렉션의 필요성, 다양한 가비지 컬렉션 알고리즘(Mark-Sweep, Mark-Compact, Copying, Generational GC 등).
-
-### 3. 클래스 로더(Class Loader)
-
-- **클래스 로더의 역할:** 클래스를 로드하고 링크하는 과정.
-- **클래스 로더의 종류:** Bootstrap Class Loader, Extension Class Loader, System/Application Class Loader.
-- **클래스 로더 작동 원리:** Delegation Model(위임 모델), 클래스 로더 계층 구조.
-
-### 4. 바이트코드 및 바이트코드 실행 엔진
-
-- **바이트코드의 구조:** 자바 바이트코드 명령어와 구조 이해.
-- **인터프리터와 JIT 컴파일러:** 인터프리터와 Just-In-Time(JIT) 컴파일러의 역할과 차이점.
-- **JIT 컴파일링 최적화:** 인라인, 루프 최적화, Escape Analysis 등의 최적화 기법.
-
-### 5. 성능 튜닝 및 최적화
-
-- **JVM 옵션:** JVM 옵션을 통한 메모리 관리 및 성능 튜닝 (-Xms, -Xmx, -XX 옵션 등).
-- **성능 모니터링 도구:** JConsole, VisualVM, JMC(JDK Mission Control) 등의 도구 사용법.
-- **프로파일링:** 성능 병목 지점 파악 및 최적화 기법.
-
-## **Hello World 의 실행 과정**
-
 ## **❓ JDK란 무엇인가?**
 
 ### 정의
