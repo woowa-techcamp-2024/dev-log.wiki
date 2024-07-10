@@ -16,7 +16,6 @@
     - 어플리케이션 레벨의 클래스(예를 들어 우리가 작성한 클래스)를 JVM에 로드
     - 예. HttpRequest.class.getClassLoader()
 
-<br/>
 
 ### 2. Linking
 - Verify
@@ -29,13 +28,13 @@
 - Resolve
 
 
-<br/>
 
 ### 3. Initialization
 - static 변수 초기화
 - static block 실행
 
 
+<br/>
 
 ## Runtime Data Area
 ### Method Area
@@ -49,6 +48,7 @@
 ### Native Method Stack
 
 
+<br/>
 
 ## Execution Engine
 ### Interpreter
@@ -59,6 +59,7 @@
 - '자주 사용되는'의 기준은 프로파일러가 프로파일링을 하며 최적화 여부를 판단 (얼마나 자주, 어디에서 호출되는지)
 
 
+<br/>
 
 ## Garbage Collector(GC)
 ### GC Algorithm
