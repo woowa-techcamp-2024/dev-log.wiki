@@ -259,14 +259,7 @@ Young 영역에서 GC가 발생할 때 해당 객체를 Old 영역에서 참조�
 - G1 GC : Heap 를 동일한 크기의 Region 으로 나누고, 가비지가 많은 region 에 대해 우선적으로 GC 수행1. Minor GC한 지역에 객체를 할당하다가 해당 지역이 꽉 차면 다른 지역에 객체를 할당하고, Minor GC가 실행된다. G1 GC는 각 지역을 추적하고 있기 때문에, 가비지가 가장 많은(Garbage First) 지역을 찾아서 Mark and Sweep를 수행한다.Eden 지역에서 GC가 수행되면 살아남은 객체를 식별(Mark)하고, 메모리를 회수(Sweep)한다. 그리고 살아남은 객체를 다른 지역으로 이동시키게 된다. 복제되는 지역이 Available/Unused 지역이면 해당 지역은 이제 Survivor 영역이 되고, Eden 영역은 Available/Unused 지역이 된다.
 2. Major GC(Full GC)시스템이 계속 운영되다가 객체가 너무 많아 빠르게 메모리를 회수 할 수 없을 때 Major GC(Full GC)가 실행된다. 그리고 여기서 G1 GC와 다른 GC의 차이점이 두각을 보인다.기존의 다른 GC 알고리즘은 모든 Heap의 영역에서 GC가 수행되었으며, 그에 따라 처리 시간이 상당히 오래 걸렸다. 하지만 G1 GC는 어느 영역에 가비지가 많은지를 알고 있기 때문에 GC를 수행할 지역을 조합하여 해당 지역에 대해서만 GC를 수행한다. 그리고 이러한 작업은 Concurrent하게 수행되기 때문에 애플리케이션의 지연도 최소화할 수 있는 것이다.
 
-![https://mangkyu.tistory.com/119](https://prod-files-secure.s3.us-west-2.amazonaws.com/527c415e-ee75-4b49-8f54-656fc95a32d1/83a170d0-e122-4dc3-b9c9-08c8c51afce7/Untitled.png)
-
-https://mangkyu.tistory.com/119
-
-[[읽으면 좋은 글](https://mangkyu.tistory.com/119)](https://mangkyu.tistory.com/119) 
-
-정적파일 읽을 때 IO 임?
-
+[참고](https://mangkyu.tistory.com/119)
 ## JVM Memory
 
 🔥 **JVM 메모리는 실제 가상 메모리 시스템 위에서 동작합니다.** JVM이 할당한 힙, 스택, 메타스페이스 등의 메모리 영역은 가상 주소 공간 내에서 관리되며, 이 가상 주소 공간은 운영 체제의 가상 메모리 시스템에 의해 물리 메모리로 매핑됩니다.
