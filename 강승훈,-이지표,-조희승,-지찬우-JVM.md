@@ -6,6 +6,7 @@
 2. excution engine 이 public static main 메서드 부터 명령어를 수행
 3. System.out.println (PrintStream) 메서드 호출 → BufferedOutputStream.flush → FileOutputStream. write  
 4. `FileOutputStream` `write()` 에서 native code인 `writeBytes()` 호출
+5. 시스템콜이 표준 출력 파일에 내용을 쓴다.
 
 <img width="486" alt="Screenshot 2024-07-10 at 1 18 14 PM" src="https://github.com/woowa-techcamp-2024/dev-log/assets/69714701/950739ff-2988-4277-9edc-e43fb71ef6fd">
 
