@@ -110,7 +110,7 @@ GC는 두 가지 가설을 따른다. 이러한 가설을 ‘weak generational h
 
 HotSpot VM에서는 크게 2개로 물리적 공간을 나누었다. 이것이 Young, Old 영역이다.
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/1d4134fe-30e0-4ca4-8bdc-d0da96f2bbeb/e3b88f20-8bc9-45c1-ac25-b4d052286952/Untitled.png)
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/102659136/c266b56c-d76e-4a36-a9c4-3cc8a515cf50)
 
 Permanent Generation 영역(이하 Perm 영역)은 Method Area라고도 한다. 객체나 억류된 문자열 정보를 저장하는 곳이며, Old영역에서 살아남은 객체가 영원히 남아 있는 곳은 절대 아니다.
 
@@ -140,7 +140,8 @@ Write Barrier는 늙은 객체와 젊은 객체의 관계가 맺어지면 카드
 
 Minor GC 과정 그림
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/1d4134fe-30e0-4ca4-8bdc-d0da96f2bbeb/a696d361-d782-4a41-a8fb-692a93af686f/Untitled.png)
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/102659136/65591213-b408-4515-9c1d-7926bd83cf67)
+
 
 참고로, HotSpot VM에서는 보다 빠른 메모리 할당을 위해서 두 가지 기술을 사용한다. 하나는 bump-the-pointer라는 기술이며, 다른 하나는 TLABs(Thread-Local Allocation Buffers)라는 기술이다.
 
