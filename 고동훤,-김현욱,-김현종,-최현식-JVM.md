@@ -57,6 +57,14 @@
 minor gc : young generation 담당 gc
 major gc : old generation 담당 gc
 
+GC 동작 과정 : 
+1. 새로운 객체들이 YG 의 eden 영역에 생성됨
+2. eden 영역이 가득차게되면 stw가 실행되며 minor gc가 실행됨.
+3. minor gc로 살아남은 객체들은 반대쪽 survival 영역으로 이동된 뒤 나머지 garbage는 해제됨
+4. survival 영역을 넘나들며 age bit가 증가하게되는데, 일정 age bit를 초과한 객체들은 OG 영역으로 이동됨
+5. stw가 해제됨
+6. OG 영역이 가득차게되면 stw 와 major gc가 실행됨. 
+
 *stw(stop the world)*
 : 에덴동산이 꽉 차니 세상이 멈추더라.
 
