@@ -4,7 +4,8 @@
 
 ## JVM 구성요소
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/1b3ad41b-b03e-4e27-9700-e21806a15e30/7fe1e999-8354-4d92-9706-14d8869d8f3c/Untitled.png)
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/38347891/578ed026-8f44-4fb1-bea8-18ae5bd171a8)
+
 
 https://medium.com/java-for-beginners/understanding-java-virtual-machine-jvm-architecture-e68d1c611026
 
@@ -15,7 +16,9 @@ https://medium.com/java-for-beginners/understanding-java-virtual-machine-jvm-arc
             - 반환 순서는 Bootstrap → Extension → Application
         - `로드 타임 동적 로딩`, `런타임 동적 로딩`이 존재함
             
-            ![스크린샷 2024-07-10 오후 2.00.40.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/1b3ad41b-b03e-4e27-9700-e21806a15e30/8431c1d0-d8bd-46ae-92f5-0f0bf2e6937c/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2024-07-10_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_2.00.40.png)
+            
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/38347891/652ae88a-bbe2-4954-aea6-4bb272266754)
+
     - `Linking`
         - `검증` : 클래스가 자바 언어 명세 및 JVM 명세에 명시된데로 구성되어 있는지 검사함
         - `준비` : 클래스가 필요로 하는 메모리를 할당한다. 필드, 메소드, 인터페이스를 나타내는 데이터 구조를 준비함
