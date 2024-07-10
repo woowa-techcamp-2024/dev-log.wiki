@@ -280,38 +280,26 @@ https://mangkyu.tistory.com/119
 
 ## JVM Memory
 
-<aside>
 🔥 **JVM 메모리는 실제 가상 메모리 시스템 위에서 동작합니다.** JVM이 할당한 힙, 스택, 메타스페이스 등의 메모리 영역은 가상 주소 공간 내에서 관리되며, 이 가상 주소 공간은 운영 체제의 가상 메모리 시스템에 의해 물리 메모리로 매핑됩니다.
 
-</aside>
-
-![[[https://lucas.codesquad.kr/woowa2024/course/u/웹-백엔드/학습-자료---자바/JVM](https://lucas.codesquad.kr/woowa2024/course/u/%EC%9B%B9-%EB%B0%B1%EC%97%94%EB%93%9C/%ED%95%99%EC%8A%B5-%EC%9E%90%EB%A3%8C---%EC%9E%90%EB%B0%94/JVM)](https://lucas.codesquad.kr/woowa2024/course/u/%EC%9B%B9-%EB%B0%B1%EC%97%94%EB%93%9C/%ED%95%99%EC%8A%B5-%EC%9E%90%EB%A3%8C---%EC%9E%90%EB%B0%94/JVM)](https://prod-files-secure.s3.us-west-2.amazonaws.com/527c415e-ee75-4b49-8f54-656fc95a32d1/04a611ba-6868-4907-859b-5024b3de5ca1/Untitled.png)
-
-[https://lucas.codesquad.kr/woowa2024/course/u/웹-백엔드/학습-자료---자바/JVM](https://lucas.codesquad.kr/woowa2024/course/u/%EC%9B%B9-%EB%B0%B1%EC%97%94%EB%93%9C/%ED%95%99%EC%8A%B5-%EC%9E%90%EB%A3%8C---%EC%9E%90%EB%B0%94/JVM)
+<img width="700" alt="스크린샷 2024-07-10 오후 1 21 04" src="https://github.com/woowa-techcamp-2024/dev-log/assets/68336833/66b4e09f-6f05-4029-ad1e-95098496bde3">
 
 - `메소드 영역`: 클래스 정보 저장, Runtime Constant Pool도 여기에 해당됨
 - `힙 영역`: new로 생성되는 객체들을 저장
 - `스택`: 각각의 스레드마다 하나씩 생성
 - `PC 레지스터`: 스레드마다 생성, PC 값 저장
 
-![[[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://prod-files-secure.s3.us-west-2.amazonaws.com/527c415e-ee75-4b49-8f54-656fc95a32d1/8fa684f6-63bb-4e0c-b90b-941c125c0a5e/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2024-07-10_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_1.22.55.png)
-
-[[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)
+<img width="1098" alt="스크린샷 2024-07-10 오후 1 22 55" src="https://github.com/woowa-techcamp-2024/dev-log/assets/68336833/5d7ad613-dd4f-4059-8094-452158ac0362">
 
 ### 메서드 영역
+<img width="704" alt="스크린샷 2024-07-10 오후 1 28 26" src="https://github.com/woowa-techcamp-2024/dev-log/assets/68336833/f684ed3c-4f35-4960-8176-3d2f0eac489e">
 
-![[[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://prod-files-secure.s3.us-west-2.amazonaws.com/527c415e-ee75-4b49-8f54-656fc95a32d1/eb465102-52de-4391-90b9-55a649bfbd16/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2024-07-10_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_1.28.26.png)
 
-[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)
 
 - 정적 필드와 클래스 구조만을 가지고 있음
 - 이는 JVM 시작시 생성되고 명시적으로 null이 선언되거나 프로그램 종료 시까지 유지됨
 
 ### 힙 영역
-
-![[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)](https://prod-files-secure.s3.us-west-2.amazonaws.com/527c415e-ee75-4b49-8f54-656fc95a32d1/8476b15c-947c-46e1-a46b-f063d3a83eec/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA_2024-07-10_%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE_1.31.06.png)
-
-[https://inpa.tistory.com/entry/JAVA-☕-JVM-내부-구조-메모리-영역-심화편#런타임_데이터_영역_runtime_data_area](https://inpa.tistory.com/entry/JAVA-%E2%98%95-JVM-%EB%82%B4%EB%B6%80-%EA%B5%AC%EC%A1%B0-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%98%81%EC%97%AD-%EC%8B%AC%ED%99%94%ED%8E%B8#%EB%9F%B0%ED%83%80%EC%9E%84_%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%81%EC%97%AD_runtime_data_area)
 
 - `Young Generation` : 생명 주기가 짧은 객체를 GC 대상으로 하는 영역.
 - `Eden` : new를 통해 새로 생성된 객체가 위치. 정기적인 쓰레기 수집 후 살아남은 객체들은 Survivor로 이
