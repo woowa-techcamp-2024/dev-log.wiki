@@ -17,7 +17,7 @@ https://medium.com/java-for-beginners/understanding-java-virtual-machine-jvm-arc
         - `로드 타임 동적 로딩`, `런타임 동적 로딩`이 존재함
             
             
-![image](https://github.com/woowa-techcamp-2024/dev-log/assets/38347891/652ae88a-bbe2-4954-aea6-4bb272266754)
+   ![image](https://github.com/woowa-techcamp-2024/dev-log/assets/38347891/652ae88a-bbe2-4954-aea6-4bb272266754)
 
     - `Linking`
         - `검증` : 클래스가 자바 언어 명세 및 JVM 명세에 명시된데로 구성되어 있는지 검사함
