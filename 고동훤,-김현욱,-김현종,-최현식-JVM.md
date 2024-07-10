@@ -1,5 +1,5 @@
 ## ClassLoader
-특정 클래스를 활용해야하는 시점에 해당 클래스를 동적으로 로딩합니다.
+특정 클래스를 활용해야하는 시점에 해당 클래스를 동적으로 로딩함
 
 ### 1. Loading
 - Bootstrap Class Loader
@@ -16,6 +16,8 @@
     - 어플리케이션 레벨의 클래스(예를 들어 우리가 작성한 클래스)를 JVM에 로드
     - 예. HttpRequest.class.getClassLoader()
 
+<br/>
+
 ### 2. Linking
 - Verify
 	- 파일 형식이 올바른지. ex) Magic number(`cafe babe`)가 일치하는지
@@ -25,6 +27,9 @@
 		- 클래스는 생기지 않았지만 정적 변수를 위한 공간 미리 할당
 	- 해당 타입의 "기본값으로" 초기화
 - Resolve
+
+
+<br/>
 
 ### 3. Initialization
 - static 변수 초기화
@@ -49,7 +54,7 @@
 ### Interpreter
 
 ### JIT Compiler
-
+JIT 컴파일러의 캐시 히트율은 90% 이상으로 성능 향상에 큰 도움을 줌
 
 
 ## Garbage Collector(GC)
