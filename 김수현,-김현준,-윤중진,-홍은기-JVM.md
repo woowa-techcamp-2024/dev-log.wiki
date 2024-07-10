@@ -90,3 +90,85 @@ https://mommoo.tistory.com/71
 https://ram-bak.tistory.com/5   
 https://velog.io/@boo105/JVM%EC%9D%84-%EA%B3%B5%EB%B6%80%ED%95%B4%EB%B3%B4%EC%9E%90
 
+## GC
+### GC란?
+
+프로그램을 개발 하다 보면 유효하지 않은 메모리인 가비지가 발생한다. C언어는 free()라는 함수를 통해 직접 메모리를 해제 해주어야 하지만, JVM을 이용해 개발을 하다 보면 개발자가 직접 메모리를 해제해주는 일이 없다. 
+
+따라서 참조 하지 않고 사용 되지 않는 가비지에 따른 메모리 누수가 생기는데 이를 방지하기 위해 가비지 컬렉터가 주기적으로 검사하여 메모리를 청소해준다.
+
+System.gc()로도 호출이 가능 → JVM에 따라 다르지만 일반적으로 Full GC, 즉 영역에 따라 수집하는게 아니라 모든 영역을 바탕으로 수집해 오래 걸릴 수 있다.
+
+‘stop-the-world’라는 용어는 GC를 실행하기 위해 JVM이 애플리케이션 실행을 멈추는 것이다. 해당 작업이 발생하면 GC를 실행하는 쓰레드를 제외 나머지 쓰레드는 모두 작업을 멈춘다. GC의 작업이 완료되면 중단했던 작업을 실행하는데, 대개의 GC 튜닝은 stop-the-world의 시간을 줄이는 것이다.
+
+### GC의 과정
+
+GC는 두 가지 가설을 따른다. 이러한 가설을 ‘weak generational hypothesis’라고 한다.
+
+- 대부분 객체는 금방 접근 불가능 상태가 된다.
+- 오래된 객체에서 젊은 객체로의 참조는 아주 적게 존재한다.
+
+HotSpot VM에서는 크게 2개로 물리적 공간을 나누었다. 이것이 Young, Old 영역이다.
+
+![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/1d4134fe-30e0-4ca4-8bdc-d0da96f2bbeb/e3b88f20-8bc9-45c1-ac25-b4d052286952/Untitled.png)
+
+Permanent Generation 영역(이하 Perm 영역)은 Method Area라고도 한다. 객체나 억류된 문자열 정보를 저장하는 곳이며, Old영역에서 살아남은 객체가 영원히 남아 있는 곳은 절대 아니다.
+
+이 영역도 GC가 발생할 수도 있는데 Major GC 횟수에 포함된다.
+
+Old 영역에 있는 객체가 Young 영역의 객체를 참조하는 경우에는 Old 영역에 512바이트 청크로 되어 있는 카드 테이블을 통해 Young 영역에 GC를 실행할 때 Old 영역을 뒤지지 않고 테이블을 뒤져 GC 대상을 식별한다.
+
+카드 테이블은 write barrier를 사용하여 관리한다. write barrier는 Minor GC를 빠르게 할 수 있도록 하는 장치이다. write barrirer때문에 약간의 오버헤드는 발생하지만 전반적인 GC 시간은 줄어들게 된다.
+
+write barrier란?
+
+Write Barrier는 늙은 객체와 젊은 객체의 관계가 맺어지면 카드 테이블 엔트리를 더티 값으로 세팅하고, 반대로 관계가 해제되면 더티 값을 지우는 실행 엔진에 포함된 작은 코드 조각이다. 
+
+### Young 영역의 구성
+
+- Eden 영역
+- Survivor 영역(2개)
+
+각 영역의 처리 절차를 순서에 따라서 기술하면 다음과 같다.
+
+- Eden 영역에서 GC가 한 번 발생한 후 살아남은 객체는 Survivor 영역 중 하나로 이동된다.
+- Eden 영역에서 GC가 발생하면 이미 살아남은 객체가 존재하는 Survivor 영역으로 객체가 계속 쌓인다.
+- 하나의 Survivor 영역이 가득 차게 되면 그 중에서 살아남은 객체를 다른 Survivor 영역으로 이동한다. 그리고 가득 찬 Survivor 영역은 아무 데이터도 없는 상태로 된다.
+- 이 과정을 반복하다가 계속해서 살아남아 있는 객체는 Old 영역으로 이동하게 된다.
+
+이 절차를 확인해 보면 알겠지만 Survivor 영역 중 하나는 반드시 비어 있는 상태로 남아 있어야 한다. 만약 두 Survivor 영역에 모두 데이터가 존재하거나, 두 영역 모두 사용량이 0이라면 여러분의 시스템은 정상적인 상황이 아니라고 생각하면 된다. → 가득찬 다른 Survivor 객체들을 GC하면서 복사해야되기 때문에
+
+Minor GC 과정 그림
+
+![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/1d4134fe-30e0-4ca4-8bdc-d0da96f2bbeb/a696d361-d782-4a41-a8fb-692a93af686f/Untitled.png)
+
+참고로, HotSpot VM에서는 보다 빠른 메모리 할당을 위해서 두 가지 기술을 사용한다. 하나는 bump-the-pointer라는 기술이며, 다른 하나는 TLABs(Thread-Local Allocation Buffers)라는 기술이다.
+
+bump-the-pointer는 Eden 영역에 할당된 마지막 객체를 추적한다. 마지막 객체는 Eden 영역의 맨 위(top)에 있다. 그리고 그 다음에 생성되는 객체가 있으면, 해당 객체의 크기가 Eden 영역에 넣기 적당한지만 확인한다. 만약 해당 객체의 크기가 적당하다고 판정되면 Eden 영역에 넣게 되고, 새로 생성된 객체가 맨 위에 있게 된다. 따라서, 새로운 객체를 생성할 때 마지막에 추가된 객체만 점검하면 되므로 매우 빠르게 메모리 할당이 이루어진다.
+
+그러나 멀티 스레드 환경을 고려하면 이야기가 달라진다. Thread-Safe하기 위해서 만약 여러 스레드에서 사용하는 객체를 Eden 영역에 저장하려면 락(lock)이 발생할 수 밖에 없고, lock-contention 때문에 성능은 매우 떨어지게 될 것이다. HotSpot VM에서 이를 해결한 것이 TLABs이다.
+
+각각의 스레드가 각각의 몫에 해당하는 Eden 영역의 작은 덩어리를 가질 수 있도록 하는 것이다. 각 쓰레드에는 자기가 갖고 있는 TLAB에만 접근할 수 있기 때문에, bump-the-pointer라는 기술을 사용하더라도 아무런 락이 없이 메모리 할당이 가능하다.
+
+### Old 영역에 대한 GC
+
+Old 영역은 기본적으로 데이터가 가득 차면 GC를 실행한다. GC 방식에 따라서 처리 절차가 달라지므로, 어떤 GC 방식이 있는지 살펴보면 이해가 쉬울 것이다. GC 방식은 JDK 7을 기준으로 5가지 방식이 있다.
+
+- Serial GC
+- Parallel GC
+- Parallel Old GC(Parallel Compacting GC)
+- Concurrent Mark & Sweep GC(이하 CMS)
+- G1(Garbage First) GC
+
+이 중에서 운영 서버에서 절대 사용하면 안 되는 방식이 Serial GC다. Serial GC는 데스크톱의 CPU 코어가 하나만 있을 때 사용하기 위해서 만든 방식이다. Serial GC를 사용하면 애플리케이션의 성능이 많이 떨어진다.
+
+각 GC에 대한 것은 아래의 링크를 참고하자 ^^
+
+https://d2.naver.com/helloworld/1329?source=post_page-----2d046f73da4f----------------------
+
+### 출처
+
+- [[https://ko.wikipedia.org/wiki/핫스팟_(가상_머신)](https://ko.wikipedia.org/wiki/%ED%95%AB%EC%8A%A4%ED%8C%9F_(%EA%B0%80%EC%83%81_%EB%A8%B8%EC%8B%A0))](https://ko.wikipedia.org/wiki/%ED%95%AB%EC%8A%A4%ED%8C%9F_(%EA%B0%80%EC%83%81_%EB%A8%B8%EC%8B%A0))
+- https://d2.naver.com/helloworld/1329?source=post_page-----2d046f73da4f----------------------
+- https://stackoverflow.com/questions/66540/when-does-system-gc-do-something
+
