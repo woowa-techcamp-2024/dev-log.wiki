@@ -22,6 +22,7 @@
 # Class Loader
 
 - Loading
+  - 클래스 사용 시점에 로딩(동적 로딩)
     - Bootstrap ClassLoader
     - Extension CalssLoader
     - Application Class Loader
