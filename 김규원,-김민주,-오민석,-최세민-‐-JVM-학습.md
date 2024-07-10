@@ -208,8 +208,7 @@ JVM 인터프리터는 런타임 중에 바이트 코드를 한 줄씩 읽으면
 
 (new String("abc") 와 String s = "abc" 의 차이 참고)
 
-!https://blog.kakaocdn.net/dn/cI0Jk3/btstfTeIv9T/G8MK2ipVpJ8Yr5HIRVbDK0/img.png
-
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/80209277/f91f7099-900d-4ec3-b1f1-366f83c0a43a)
 **Heap 영역**
 
 - Permanent : 생성된 객체들의 정보의 주소값이 저장되는 공간. 클래스 로더에 의해 load되는 class, method 등에 대한 메타 정보가 저장되며 JVM에 의해 사용된다. Reflection 을 사용하여 동적으로 클래스가 로딩 되는 경우에도 사용된다.
@@ -244,16 +243,6 @@ Mark and Sweep 알고리즘
 
 - mark : 사용되는 메모리와 사용되지 않는 메모리를 식별하는 작업
 - sweep : mark 단계에서 사용되지 않음으로 식별된 메모리를 해제하는 과정
-
-```
-. Mark and SweepMark: 사용되는 메모리와 사용되지 않는 메모리를 식별하는 작업Sweep: Mark 단계에서 사용되지 않음으로 식별된 메모리를 해제하는 작업Stop The World를 통해 모든 작업을 중단시키면, GC는 스택의 모든 변수 또는 Reachable 객체를 스캔하면서 각각이 어떤 객체를 참고하고 있는지를 탐색하게 된다. 그리고 사용되고 있는 메모리를 식별하는데, 이러한 과정을 Mark라고 한다. 이후에 Mark가 되지 않은 객체들을 메모리에서 제거하는데, 이러한 과정을 Sweep라고 한다.
-```
-
-출처:
-
-https://mangkyu.tistory.com/118
-
-[MangKyu's Diary:티스토리]
 
 **Old 영역에서 Young 영역의 객체 참조**
 
