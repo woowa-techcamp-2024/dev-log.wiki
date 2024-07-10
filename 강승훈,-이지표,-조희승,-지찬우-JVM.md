@@ -35,7 +35,7 @@
     - resolve
         - field 에 초기화한 값 할당
 - Initialization
-    - 
+    - static 블록 호출
 
 <img width="570" alt="Untitled" src="https://github.com/woowa-techcamp-2024/dev-log/assets/69714701/316f83a5-7196-43d3-a702-ad5d8899848c">
 
