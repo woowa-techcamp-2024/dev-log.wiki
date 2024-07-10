@@ -1,8 +1,18 @@
 ## ClassLoader
 ### 1. Loading
-- Bootstrap Class Loader : rt.jar 로딩
-- Extension Class Loader : javax 로딩
-- Application Class Loader : 내가 작성한 코드 로딩
+- Bootstrap Class Loader
+  - rt.jar 로딩
+    - 기본적으로 JVM 자체에 포함되어 있으며, `rt.jar` 파일 등과 같은 핵심 java 클래스를 로드
+    - 부트스트랩 클래스로더는 Native 코드로 작성되었기 때문에 자바 내에서는 null로 표기됨
+    - 예. ArrayList.class.getClassLoader()
+- Extension Class Loader
+  - javax 로딩
+    - 표준 핵심 Java 클래스의 확장 클래스를 로드
+    - 예. DriverManager.class.getClassLoader()
+- Application Class Loader
+  - 내가 작성한 코드 로딩
+    - 어플리케이션 레벨의 클래스(예를 들어 우리가 작성한 클래스)를 JVM에 로드
+    - 예. HttpRequest.class.getClassLoader()
 
 ### 2. Linking
 - Verify
