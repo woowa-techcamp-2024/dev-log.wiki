@@ -1,4 +1,6 @@
 ## ClassLoader
+특정 클래스를 활용해야하는 시점에 해당 클래스를 동적으로 로딩합니다.
+
 ### 1. Loading
 - Bootstrap Class Loader
   - rt.jar 로딩
