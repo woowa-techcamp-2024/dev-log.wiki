@@ -1,3 +1,6 @@
+![image](https://github.com/woowa-techcamp-2024/dev-log/assets/73534426/2386ef68-2409-455d-9fa7-1b0c46850478)
+
+
 ## Class Loader
 
 - 컴파일러를 통해 .class 확장자를 가진 클래스 파일들은 각각의 디렉토리에 존재한다. 기본 라이브러리의 클래스 파일들도 $JAVAHOME 내부의 경로에 존재한다. 이렇게 흩어진 클래스 파일들을 찾아서 Dynamic Loading 방식으로 Runtime Data Area에 올리는 것이 클래스 로더의 역할이다.
