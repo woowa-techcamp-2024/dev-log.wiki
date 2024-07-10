@@ -3,30 +3,29 @@
 
 ### 1. Loading
 - Bootstrap Class Loader
-  - rt.jar 로딩
+  - JRE의 핵심 클래스 로딩 (예: `rt.jar`)
     - 기본적으로 JVM 자체에 포함되어 있으며, `rt.jar` 파일 등과 같은 핵심 java 클래스를 로드
     - 부트스트랩 클래스로더는 Native 코드로 작성되었기 때문에 자바 내에서는 null로 표기됨
-    - 예. ArrayList.class.getClassLoader()
+  - 예. ArrayList.class.getClassLoader()
 - Extension Class Loader
-  - javax 로딩
+  - 확장 클래스 로딩 (예: `javax` 패키지)
     - 표준 핵심 Java 클래스의 확장 클래스를 로드
-    - 예. DriverManager.class.getClassLoader()
+  - 예. DriverManager.class.getClassLoader()
 - Application Class Loader
-  - 내가 작성한 코드 로딩
+  - 애플리케이션 클래스 로딩
     - 어플리케이션 레벨의 클래스(예를 들어 우리가 작성한 클래스)를 JVM에 로드
-    - 예. HttpRequest.class.getClassLoader()
+  - 예. HttpRequest.class.getClassLoader()
 
 
 ### 2. Linking
 - Verify
-	- 파일 형식이 올바른지. ex) Magic number(`cafe babe`)가 일치하는지
+	- 파일 형식이 올바른지 확인 (예: Magic number `0xCAFEBABE` 확인)
 	- 변수 및 메서드가 올바른 타입을 가지고 있는지
 - Prepare
-	- 클래스의 모든 정적 변수를 위한 메모리 할당.
-		- 클래스는 생기지 않았지만 정적 변수를 위한 공간 미리 할당
+	- 클래스의 모든 정적 변수를 위한 메모리 할당
 	- 해당 타입의 "기본값으로" 초기화
 - Resolve
-
+	- 심볼릭 레퍼런스(ex. 클래스 이름, 메서드 이름)를 실제 메모리 레퍼런스로 변환
 
 
 ### 3. Initialization
