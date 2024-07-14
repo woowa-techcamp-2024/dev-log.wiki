@@ -28,14 +28,14 @@
 - 클래스 파일에서 앞의 매직넘버를 임의로 조작하면 ClassFormatError가 발생 → 고쳐서 실행하게 가능함.
 - 이것을 관여하는게 클래스 로더 시스템
 
-###Bootstrap ClassLoader
+### Bootstrap ClassLoader
 
 - 처음 실행할 때 rt.jar, java.lang, javax 등이 로딩 된다. → 자바 모듈때메 달라짐
 - Application ClassLoader
     - 내가 작성한 클래스나 코드들이 로딩된다.
 - 로드 시Method Area에 들어간다
 
-###Linking
+### Linking
 
 - Verify
     - 파일 형식 체크, 바이트 코드 체크, 변수 메서드 타입 체크
