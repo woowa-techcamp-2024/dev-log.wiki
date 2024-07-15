@@ -171,7 +171,8 @@ AND B.SALE_YN = 'Y'  --- 4
 
 → sort를 하기 때문에 부등호 연산도 가능함
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/744c006a-4fb2-4c63-907c-46267d73d143/6b2aa006-0767-4f08-ac12-930f5e457097/Untitled.png)
+![Untitled](https://github.com/user-attachments/assets/a9deed12-2434-44e6-929e-a97cc98e6bb5)
+
 
 1. 선행 테이블에서 주어진 조건을 만족하는 행을 찾음
 2. 선행 테이블의 조인 키를 기준으로 정렬작업을 수행
