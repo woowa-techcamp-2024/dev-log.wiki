@@ -50,13 +50,11 @@ ThreadLocal을 여러 개 관리할 때,
 
 만든 ThreadLocal 인스턴스를 key로 하게 만들어서 사용할 수 있음
 
-![Untitled](https://prod-files-secure.s3.us-west-2.amazonaws.com/527266c4-fc0e-441c-b5d4-4dfffee7ed57/03b466c7-eaf2-4db5-ba67-d1afd91f9d76/Untitled.png)
+<img width="1590" alt="image" src="https://github.com/user-attachments/assets/512e2d5e-9a28-4ec2-9573-4fcb529a2af6">
 
 ThreadLocal 인스턴스인 this를 key로 반환함으로써 ThreadLocalMap은 한 스레드라도 여러 개의 ThreadLocal을 관리할 수 있게 됨
 
 ThradLocal은 WeakReference를 사용하는데, 
-
-<img width="1590" alt="image" src="https://github.com/user-attachments/assets/512e2d5e-9a28-4ec2-9573-4fcb529a2af6">
 <img width="1567" alt="image" src="https://github.com/user-attachments/assets/f6f5a929-7bd5-460d-af56-e75bdba0755c">
 
 
