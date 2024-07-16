@@ -6,37 +6,37 @@
 
 ## 리플렉션을 미션 구현에 적용
 ```java
-	public Map<HttpEndPoint, Function<Void, RenderData>> getHandlers(HttpHandleType type) {
-		Map<HttpEndPoint, Function<Void, RenderData>> handlers = new HashMap<>();
-		try {
-			Class<?>[] classes = componentScanner.getClasses(packageName);
-			Arrays.stream(classes)
-				.filter(handlerClass -> handlerClass.isAnnotationPresent(HttpHandler.class))
-				.forEach(handlerClass -> registerHandlerMethods(handlers, handlerClass, type));
-		} catch (Exception e) {
-			throw new RuntimeException("패키지에서 핸들러 클래스를 로드하지 못했습니다: " + packageName, e);
-		}
-		return handlers;
+public Map<HttpEndPoint, Function<Void, RenderData>> getHandlers(HttpHandleType type) {
+	Map<HttpEndPoint, Function<Void, RenderData>> handlers = new HashMap<>();
+	try {
+		Class<?>[] classes = componentScanner.getClasses(packageName);
+		Arrays.stream(classes)
+			.filter(handlerClass -> handlerClass.isAnnotationPresent(HttpHandler.class))
+			.forEach(handlerClass -> registerHandlerMethods(handlers, handlerClass, type));
+	} catch (Exception e) {
+		throw new RuntimeException("패키지에서 핸들러 클래스를 로드하지 못했습니다: " + packageName, e);
 	}
+	return handlers;
+}
 
-	private void registerHandlerMethods(Map<HttpEndPoint, Function<Void, RenderData>> handlers,
-		Class<?> handlerClass, HttpHandleType type) {
-		try {
-			Object handlerInstance = dependencyFactory.createHandlerInstance(handlerClass);
-			Arrays.stream(handlerClass.getMethods())
-				.filter(method -> method.isAnnotationPresent(HttpFunction.class))
-				.forEach(method -> {
-					HttpFunction httpFunction = method.getAnnotation(HttpFunction.class);
-					if (httpFunction.type() == type) {
-						HttpEndPoint endPoint = new HttpEndPoint(httpFunction.path(), httpFunction.method());
-						Function<Void, RenderData> handlerFunction = createHandlerFunction(handlerInstance, method);
-						handlers.put(endPoint, handlerFunction);
-					}
-				});
-		} catch (Exception e) {
-			throw new RuntimeException("클래스에 대한 핸들러 메서드를 등록하지 못했습니다: " + handlerClass.getName(), e);
-		}
+private void registerHandlerMethods(Map<HttpEndPoint, Function<Void, RenderData>> handlers,
+	Class<?> handlerClass, HttpHandleType type) {
+	try {
+		Object handlerInstance = dependencyFactory.createHandlerInstance(handlerClass);
+		Arrays.stream(handlerClass.getMethods())
+			.filter(method -> method.isAnnotationPresent(HttpFunction.class))
+			.forEach(method -> {
+				HttpFunction httpFunction = method.getAnnotation(HttpFunction.class);
+				if (httpFunction.type() == type) {
+					HttpEndPoint endPoint = new HttpEndPoint(httpFunction.path(), httpFunction.method());
+					Function<Void, RenderData> handlerFunction = createHandlerFunction(handlerInstance, method);
+					handlers.put(endPoint, handlerFunction);
+				}
+			});
+	} catch (Exception e) {
+		throw new RuntimeException("클래스에 대한 핸들러 메서드를 등록하지 못했습니다: " + handlerClass.getName(), e);
 	}
+}
 ```
 
 제가 구현한 HttpHandlerRegistry 의 일부 메서드입니다.
