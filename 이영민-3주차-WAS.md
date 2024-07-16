@@ -4,7 +4,7 @@
 
 리플렉션에서 어노테이션을 가져와서 클래스 혹은 메서드를 체크하고 실행시키는 것을 배워서 이번주 구현에 적용할 수 있겠다 싶었습니다.
 
-## 배운 것을 적용한 코드
+## 리플렉션을 미션 구현에 적용
 ```java
 	public Map<HttpEndPoint, Function<Void, RenderData>> getHandlers(HttpHandleType type) {
 		Map<HttpEndPoint, Function<Void, RenderData>> handlers = new HashMap<>();
