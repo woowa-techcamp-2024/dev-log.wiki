@@ -44,3 +44,22 @@ java.sql.PreparedStatement 인터페이스르 구현합니다.
 java.sql.ResultSet 인터페이스를 구현하며, 결과 집합에서 데이터를 순차적으로 읽고 처리할 수 있습니다.
 
 ## BufferedInputStream
+### BufferedInputStream 을 사용해야하는 이유
+BufferedInputStream 을 사용해야하는 이유를 알기 위해서는 먼저 InputStream 의 동작에 대해서 이해해야합니다.
+하지만 InputStream 은 추상 클래스이고 저희는 java.net.Socket 에서 InputStream 을 받으므로 SocketInputStream 을 알아봐야 합니다. 그리고 java.net.Socket 은 동기 블로킹으로 동작한다는 것을 알아야합니다. 따라서 SocketInputStream 또한 동일하게 동작합니다.
+예를 들어 SocketInputStream 에서 한 번에 여러 바이트를 받을 수 있을까요? 한 번에 라는 것은 무슨 의미일까요?
+저는 소켓IO 가 한 번 일어났다면 그것을 한 번이라고 하겠습니다.
+```java
+    private native int socketRead0(FileDescriptor fd,
+                                   byte b[], int off, int len,
+                                   int timeout)
+        throws IOException;
+``` 
+SocketInputStream 에서의 read 는 결국 이 메서드를 통해 이루어집니다.
+해당 메서드는 결국 네이티브로 작성되어 있어 java 레벨에서는 동작을 알기 어렵습니다.
+
+```c
+int NET_Read(int s, void* buf, size_t len) {
+    BLOCKING_IO_RETURN_INT( s, recv(s, buf, len, 0) );
+}
+```
