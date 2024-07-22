@@ -11,7 +11,7 @@
 
 단순하게 BufferedOutputStream을 사용하면 버퍼를 이용하므로 훨씬 빠르겠다고 생각하고 사용했지만, 적절한 버퍼 크기를 설정해 주는 것도 중요한 고려 사항이 될 수 있다는 걸 조금은 알게 되었습니다!
 
-## ✅ WAS, Web Server의 차이점
+### ✅ WAS, Web Server의 차이점
 
 - `Web Server (대표적으로 Apache HTTP Server)`
     - 주로 정적 컨텐츠를 전달할 수 있게 특화되어 있습니다. (.html, .css, .js, 이미지 파일 등)
