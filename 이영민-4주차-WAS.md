@@ -1,4 +1,4 @@
-## BufferedInputStream vs. InputStream
+# BufferedInputStream vs. InputStream
 ### InputStream
 BufferedInputStream 을 사용해야하는 이유를 알기 위해서는 먼저 InputStream 의 동작에 대해서 이해해야합니다.
 
@@ -76,7 +76,7 @@ c 의 기본 시스템콜 함수인 recv 를 이용하여 블로킹 IO 리턴을
 
 예를 들어, 만약 애플리케이션 로직이 10바이트씩 데이터를 읽어야 한다면, InputStream 만 사용할 경우 매번 10바이트씩 커널 영역에서 데이터를 가져오게 됩니다. 그러나 BufferedInputStream 을 사용하면 한 번에 더 많은 데이터를 커널 영역에서 가져와 어플리케이션 영역의 버퍼에 저장한 뒤, 필요할 때마다 10바이트씩 제공할 수 있습니다. 이를 통해 시스템 콜의 횟수를 줄이고 I/O 성능을 최적화할 수 있습니다.
 
-## SQL Join
+# SQL Join
 
 ### 종류
 SQL 조인의 종류는 네스티드 루프 조인(Nested Loop Join) 과 해시 조인(Hash Join) 이 있습니다.
@@ -111,7 +111,7 @@ SQL 조인의 종류는 네스티드 루프 조인(Nested Loop Join) 과 해시 
 
 복잡한 조인 조건이나 비등치 조인에서는 네스티드 루프 조인 또는 병합 조인이 더 나을 수 있습니다.
 
-## JDBC Driver
+# JDBC Driver
 ### Driver
 데이터베이스와의 연결을 관리하는 클래스입니다. 
 
