@@ -31,5 +31,6 @@
 #### Buffer에서 한글자씩 읽으면 계속 I/O를 통해 읽고 남은 부분의 버퍼를 채우는가?
 그렇지 않습니다. Buffered 구현체는 효율적으로 버퍼를 사용하고 System I/O 가 최소한으로 발생하도록 하기 때문에 버퍼에 더이상 읽을 데이터가 없을 때 I/O가 발생합니다.
 
-
-
+### `getBytes(Charset charset)`, `new String(byte[] bytes, Charset charset)`
+- `getBytes(Charset charset)` 메소드는 문자열을 요청된 Charset으로 변경합니다. **실제 바이트 데이터가 변경됩니다.**
+- `new String(byte[] bytes, Charset charset)` 메소드는 주어진 byte를 어떤 charset으로 해석할 지 지정하는 메소드입니다. **실제 바이트 데이터가 변경되지 않습니다.**
