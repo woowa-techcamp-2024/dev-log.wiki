@@ -44,7 +44,7 @@ java.sql.PreparedStatement 인터페이스르 구현합니다.
 java.sql.ResultSet 인터페이스를 구현하며, 결과 집합에서 데이터를 순차적으로 읽고 처리할 수 있습니다.
 
 ## BufferedInputStream
-### BufferedInputStream 을 사용해야하는 이유
+### InputStream
 BufferedInputStream 을 사용해야하는 이유를 알기 위해서는 먼저 InputStream 의 동작에 대해서 이해해야합니다.
 하지만 InputStream 은 추상 클래스이고 저희는 java.net.Socket 에서 InputStream 을 받으므로 SocketInputStream 을 알아봐야 합니다. 그리고 java.net.Socket 은 동기 블로킹으로 동작한다는 것을 알아야합니다. 따라서 SocketInputStream 또한 동일하게 동작합니다.
 예를 들어 SocketInputStream 에서 한 번에 여러 바이트를 받을 수 있을까요? 한 번에 라는 것은 무슨 의미일까요?
@@ -72,104 +72,28 @@ Java_java_net_SocketInputStream_socketRead0(JNIEnv *env, jobject this,
     char *bufP;
     jint fd, nread;
 
-    if (IS_NULL(fdObj)) {
-        /* should't this be a NullPointerException? -br */
-        JNU_ThrowByName(env, JNU_JAVANETPKG "SocketException",
-                        "Socket closed");
-        return -1;
-    } else {
-        fd = (*env)->GetIntField(env, fdObj, IO_fd_fdID);
-        /* Bug 4086704 - If the Socket associated with this file descriptor
-         * was closed (sysCloseFD), the the file descriptor is set to -1.
-         */
-        if (fd == -1) {
-            JNU_ThrowByName(env, "java/net/SocketException", "Socket closed");
-            return -1;
-        }
-    }
-
-    /*
-     * If the read is greater than our stack allocated buffer then
-     * we allocate from the heap (up to a limit)
-     */
-    if (len > MAX_BUFFER_LEN) {
-        if (len > MAX_HEAP_BUFFER_LEN) {
-            len = MAX_HEAP_BUFFER_LEN;
-        }
-        bufP = (char *)malloc((size_t)len);
-        if (bufP == NULL) {
-            bufP = BUF;
-            len = MAX_BUFFER_LEN;
-        }
-    } else {
-        bufP = BUF;
-    }
-
-    if (timeout) {
-        nread = NET_Timeout(fd, timeout);
-        if (nread <= 0) {
-            if (nread == 0) {
-                JNU_ThrowByName(env, JNU_JAVANETPKG "SocketTimeoutException",
-                            "Read timed out");
-            } else if (nread == JVM_IO_ERR) {
-                if (errno == EBADF) {
-                     JNU_ThrowByName(env, JNU_JAVANETPKG "SocketException", "Socket closed");
-                 } else {
-                     NET_ThrowByNameWithLastError(env, JNU_JAVANETPKG "SocketException",
-                                                  "select/poll failed");
-                 }
-            } else if (nread == JVM_IO_INTR) {
-                JNU_ThrowByName(env, JNU_JAVAIOPKG "InterruptedIOException",
-                            "Operation interrupted");
-            }
-            if (bufP != BUF) {
-                free(bufP);
-            }
-            return -1;
-        }
-    }
+    (생략)
 
     nread = NET_Read(fd, bufP, len);
 
-    if (nread <= 0) {
-        if (nread < 0) {
+    (생략)
 
-            switch (errno) {
-                case ECONNRESET:
-                case EPIPE:
-                    JNU_ThrowByName(env, "sun/net/ConnectionResetException",
-                        "Connection reset");
-                    break;
-
-                case EBADF:
-                    JNU_ThrowByName(env, JNU_JAVANETPKG "SocketException",
-                        "Socket closed");
-                    break;
-
-                case EINTR:
-                     JNU_ThrowByName(env, JNU_JAVAIOPKG "InterruptedIOException",
-                           "Operation interrupted");
-                     break;
-
-                default:
-                    NET_ThrowByNameWithLastError(env,
-                        JNU_JAVANETPKG "SocketException", "Read failed");
-            }
-        }
-    } else {
-        (*env)->SetByteArrayRegion(env, data, off, nread, (jbyte *)bufP);
-    }
-
-    if (bufP != BUF) {
-        free(bufP);
-    }
     return nread;
 }
 ```
-
+socketRead0 네이티브 메서드에서
+현재 불필요한 내용을 추리고 보면 결국 NET_Read 함수를 통해 읽는다는 것을 알 수 있었습니다.
 
 ```c
 int NET_Read(int s, void* buf, size_t len) {
     BLOCKING_IO_RETURN_INT( s, recv(s, buf, len, 0) );
 }
 ```
+c 의 기본 시스템콜 함수인 recv 를 이용하여 블로킹 IO 리턴을 한다는 것을 알 수 있었습니다.
+한 번의 시스템콜(recv) 로 여러 바이트를 가져올 수 있으므로 결국 SocketInputStream 은 한 번에 여러 바이트를 가져올 수 있다는 것을 알게 되었습니다.
+
+그럼 SocketInputStream 만 써도 한 번에 여러 바이트를 가져올 수 있는데 왜 BufferedInputStream 을 사용해야할까요?
+
+### BufferedInputStream 을 사용해야하는 이유
+첫 번째로 말 그대로 버퍼가 있기 때문입니다. 커널 영역에서의 소켓 버퍼를 어플리케이션 영역의 버퍼로 옮겨서 커널 영역의 메모리 사용을 줄이는데에 의의가 있습니다.
+두 번째로 IO 최적화입니다. 어차피 인풋스트림만 써도 한 번에 여러개를 가져올 수 있는데 어떻게 IO 를 최적화를 하냐고 한다면, 실제 자바 코드에서 로직이 10개씩 가져온다고 하면 인풋스트림만 썼을 때 열개씩 커널 영역에서 가져오겠지만, 버퍼드인풋스트림을 사용하면 더 큰 바이트로 커널 영역에서 한 번에 어플리케이션 영역으로 옮기고 어플리케이션 영역에서 사용자가 원하는 만큼 바이트를 줄 수 있습니다. 이렇게 효율적으로 처리하여 시스템콜의 횟수를 줄일 수 있습니다.
