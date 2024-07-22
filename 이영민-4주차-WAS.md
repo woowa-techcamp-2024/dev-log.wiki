@@ -59,15 +59,17 @@ java.sql.PreparedStatement 인터페이스르 구현합니다.
 
 java.sql.ResultSet 인터페이스를 구현하며, 결과 집합에서 데이터를 순차적으로 읽고 처리할 수 있습니다.
 
-## BufferedInputStream
+## BufferedInputStream vs. InputStream
 ### InputStream
 BufferedInputStream 을 사용해야하는 이유를 알기 위해서는 먼저 InputStream 의 동작에 대해서 이해해야합니다.
 
-하지만 InputStream 은 추상 클래스이고 저희는 java.net.Socket 에서 InputStream 을 받으므로 SocketInputStream 을 알아봐야 합니다. 
+하지만 InputStream 은 추상 클래스이고 저희는 java.net.Socket 에서 InputStream 을 받아서 사용하므로 SocketInputStream 을 알아봐야 합니다.
 
 그리고 java.net.Socket 은 동기 블로킹으로 동작한다는 것을 알아야합니다.
 
 따라서 SocketInputStream 또한 동일하게 동작합니다.
+
+### SocketInputStream
 
 예를 들어 SocketInputStream 에서 한 번에 여러 바이트를 받을 수 있을까요? 한 번에 라는 것은 무슨 의미일까요?
 
@@ -124,16 +126,13 @@ c 의 기본 시스템콜 함수인 recv 를 이용하여 블로킹 IO 리턴을
 그럼 SocketInputStream 만 써도 한 번에 여러 바이트를 가져올 수 있는데 왜 BufferedInputStream 을 사용해야할까요?
 
 ### BufferedInputStream 을 사용해야하는 이유
-첫 번째로 말 그대로 버퍼가 있기 때문입니다.
+1. 버퍼링 제공
 
-커널 영역에서의 소켓 버퍼를 어플리케이션 영역의 버퍼로 옮겨서 커널 영역의 메모리 사용을 줄이는데에 의의가 있습니다.
+말 그대로 버퍼가 있기 때문입니다.
+커널 영역에서의 소켓 버퍼를 어플리케이션 영역의 버퍼로 옮겨서 커널 영역의 메모리 사용을 줄이는데 의의가 있습니다.
 
-두 번째로 IO 최적화입니다. 
+2. IO 최적화
 
-어차피 인풋스트림만 써도 한 번에 여러개를 가져올 수 있는데 어떻게 IO 를 최적화를 하냐고 한다면, 
+비록 InputStream 만으로도 한 번에 여러 바이트를 가져올 수 있지만, BufferedInputStream 을 사용하면 더 큰 바이트 단위로 커널 영역에서 데이터를 가져와 어플리케이션 영역의 버퍼에 저장합니다. 그 후, 사용자가 필요한 만큼 데이터를 제공함으로써 시스템 콜의 횟수를 줄일 수 있습니다. 
 
-실제 자바 코드에서 로직이 10개씩 가져온다고 하면 인풋스트림만 썼을 때 열개씩 커널 영역에서 가져오겠지만, 
-
-버퍼드인풋스트림을 사용하면 더 큰 바이트로 커널 영역에서 한 번에 어플리케이션 영역으로 옮기고 어플리케이션 영역에서 사용자가 원하는 만큼 바이트를 줄 수 있습니다. 
-
-이렇게 효율적으로 처리하여 시스템콜의 횟수를 줄일 수 있습니다.
+예를 들어, 만약 애플리케이션 로직이 10바이트씩 데이터를 읽어야 한다면, InputStream 만 사용할 경우 매번 10바이트씩 커널 영역에서 데이터를 가져오게 됩니다. 그러나 BufferedInputStream 을 사용하면 한 번에 더 많은 데이터를 커널 영역에서 가져와 어플리케이션 영역의 버퍼에 저장한 뒤, 필요할 때마다 10바이트씩 제공할 수 있습니다. 이를 통해 시스템 콜의 횟수를 줄이고 I/O 성능을 최적화할 수 있습니다.
