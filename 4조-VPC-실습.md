@@ -3,6 +3,8 @@
 
 
 <img width="992" alt="image" src="https://github.com/user-attachments/assets/eedb6ccb-d330-43c6-8f5f-ced715a1c592">
+<img width="819" alt="image" src="https://github.com/user-attachments/assets/6776a7cd-857a-4c25-91eb-142fd6d9e5f2">
+
 
 ## AWS NACL과 Security Group 차이?
 
