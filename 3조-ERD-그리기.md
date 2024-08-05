@@ -24,6 +24,7 @@
 
 
 ## ERD (수기)
+![image](https://github.com/user-attachments/assets/96399849-6d4f-4334-b062-bc308211e868)
 
 
 ## ERD
