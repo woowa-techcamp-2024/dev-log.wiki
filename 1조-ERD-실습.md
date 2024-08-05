@@ -44,3 +44,6 @@
 
 3. 정산 테이블
 - 일반적인 커머스 플랫폼은 모든 수익을 가져가고, 정산일에 정산한다고 함. → 정산 테이블
+![image](https://github.com/user-attachments/assets/a118d33c-1aa0-4341-9d65-efe9353cdeba)
+![image](https://github.com/user-attachments/assets/d42b2471-6aa3-43ed-b18d-9c5ad02a3167)
+
