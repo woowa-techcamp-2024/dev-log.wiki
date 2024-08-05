@@ -27,3 +27,5 @@
 
 
 ## ERD
+![우테캠 수업](https://github.com/user-attachments/assets/60534b07-3406-4d6c-b3ec-1b562f253142)
+
