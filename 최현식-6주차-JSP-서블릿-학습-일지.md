@@ -1,10 +1,11 @@
 # 정리
+적당한 서블릿 프로젝트를 만들었습니다!
 
+<img width="1401" alt="image" src="https://github.com/user-attachments/assets/5f0a6279-aa75-4ce7-973e-bdc5cd8924f0">
 
 # 경험한 것들
 
 
-<img width="1401" alt="image" src="https://github.com/user-attachments/assets/5f0a6279-aa75-4ce7-973e-bdc5cd8924f0">
 
 
 ### JDBC 의존될 때 테스트 하기 (H2 이용)
@@ -49,6 +50,9 @@ public void update(Article article, String userId) {
     articleDao.update(article);  
 }
 ```
+
+### Servlet을 처음에 모두 생성해도 괜찮을까?
+
 
 
 # 마무리
