@@ -5,19 +5,10 @@
 
 ### 페이지네이션
 
-### 인덱스
-```sql
-| article | CREATE TABLE `article` (
-  `article_id` bigint NOT NULL AUTO_INCREMENT,
-  `writer_id` varchar(255) DEFAULT NULL,
-  `title` varchar(255) DEFAULT NULL,
-  `contents` text,
-  `create_at` timestamp NULL DEFAULT NULL,
-  `modified_at` timestamp NULL DEFAULT NULL,
-  `is_deleted` tinyint NOT NULL DEFAULT '0',
-  PRIMARY KEY (`article_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=500056 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-```
+### 50만건 데이터 넣기
+
+### 인덱스 추가를 통한 조회 성능 개선
+
 
 ```sql
 | comment | CREATE TABLE `comment` (
