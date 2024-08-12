@@ -23,4 +23,6 @@
 ) ENGINE=InnoDB AUTO_INCREMENT=2499921 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
 ```
 
+### 정규화 수업
+
 # 😎 마치며
